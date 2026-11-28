@@ -1,0 +1,633 @@
+{
+  "stage": "authored pre-score native adapter fixtures",
+  "benchmark_source_forward_calls": 0,
+  "semantics": "Fictional owned facts; model accuracy is not an assertion or a prompt-selection criterion",
+  "production": [
+    {
+      "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:C",
+      "status": "ok",
+      "request_sha256": "fcd1544fbdf96609815f6c1ee98cf16dc3fe984ef52a1e961bbb309b43c475cf",
+      "observed_input_sha256": "056a6d596c052815ab5391754fb6d6937d7c0d8dd4c229a1644c1e38de3a1dd7",
+      "tokens": 64,
+      "value": 0.6840645311645365,
+      "elapsed_ms": 121.35237500024232,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "target_logits": [
+        22.607362747192383,
+        19.77227210998535,
+        26.6771240234375,
+        20.359712600708008,
+        21.107402801513672,
+        22.213455200195312,
+        21.669187545776367
+      ],
+      "log_normalizers": [
+        22.86707384840268,
+        19.800926582157825,
+        26.67726750772289,
+        20.38293827028385,
+        22.240922809744852,
+        22.25418751574996,
+        22.841121648759714
+      ],
+      "target_log_probs": [
+        -0.2597111012102964,
+        -0.028654472172473078,
+        -0.0001434842853882401,
+        -0.02322566957584371,
+        -1.13352000823118,
+        -0.04073231555464574,
+        -1.1719341029833465
+      ],
+      "target_count": 7
+    },
+    {
+      "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:S",
+      "status": "ok",
+      "request_sha256": "29cd879d37532dfa4b94547f6bf3b9cc874e574e02770e3e6c1c9f0607cd1cb6",
+      "observed_input_sha256": "3ac7e0b722078a7ebb4526dbd4ff668f51aa15cb329e3bb1597d7d719f303eb8",
+      "tokens": 90,
+      "value": 0.9299332694745777,
+      "elapsed_ms": 53.48912499994185,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        11.877182006835938,
+        9.29151725769043
+      ],
+      "choice_probabilities": [
+        0.9299332694745777,
+        0.07006673052542231
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:E",
+      "status": "ok",
+      "request_sha256": "de1f647c8430aac689884b8c1cdec610d5051405dc52e5915d8e95c1ef54a19d",
+      "observed_input_sha256": "8ea3dc769d9d795c3982c1119169545d551fd13521a8d89da7d59934d770b7a9",
+      "tokens": 88,
+      "value": 0.9108471098000344,
+      "elapsed_ms": 54.773042000306305,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        12.006416320800781,
+        9.682394027709961
+      ],
+      "choice_probabilities": [
+        0.9108471098000344,
+        0.08915289019996576
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:N",
+      "status": "ok",
+      "request_sha256": "d4f0ce72d388ba0b71308a040a0a5bad33b5eaeb89b182501eb1a61bae1b860c",
+      "observed_input_sha256": "c0fdca90f8191b3e857f95ccab57dd8af405c6696bd7bf9f3f7fa260f91c078a",
+      "tokens": 89,
+      "value": 0.878436301283821,
+      "elapsed_ms": 48.14037500000268,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        11.564325332641602,
+        9.586620330810547
+      ],
+      "choice_probabilities": [
+        0.878436301283821,
+        0.1215636987161791
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:C",
+      "status": "ok",
+      "request_sha256": "8a5dbd53220ef64ee6139359d84b5a15972e16e6d553f96172b811899df0d194",
+      "observed_input_sha256": "749daf99df6fcad430e0ce4432fa2e91248512020268d7cd2a4a1cbbc3e5f9ca",
+      "tokens": 64,
+      "value": 0.1524491509466907,
+      "elapsed_ms": 34.80191700055002,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "target_logits": [
+        22.607362747192383,
+        19.77227210998535,
+        26.6771240234375,
+        20.359712600708008,
+        21.107402801513672,
+        12.390730857849121,
+        18.31925392150879
+      ],
+      "log_normalizers": [
+        22.86707384840268,
+        19.800926582157825,
+        26.67726750772289,
+        20.38293827028385,
+        22.240922809744852,
+        22.25418751574996,
+        20.177011752797437
+      ],
+      "target_log_probs": [
+        -0.2597111012102964,
+        -0.028654472172473078,
+        -0.0001434842853882401,
+        -0.02322566957584371,
+        -1.13352000823118,
+        -9.863456657900837,
+        -1.857757831288648
+      ],
+      "target_count": 7
+    },
+    {
+      "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:S",
+      "status": "ok",
+      "request_sha256": "4a0996f723f5c677cbf66ecd5ef770fc87a6ee57104c0f268e855f346056ebd5",
+      "observed_input_sha256": "3dde20cfb43e367dc03b01589abceb5801c512389c89cff5bbd972cb754995a1",
+      "tokens": 90,
+      "value": 0.9047538882703685,
+      "elapsed_ms": 45.171750000008615,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        11.611090660095215,
+        9.359891891479492
+      ],
+      "choice_probabilities": [
+        0.9047538882703685,
+        0.0952461117296315
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:E",
+      "status": "ok",
+      "request_sha256": "160617288bd91b6cc233d3ea50bfa9c66c93501fca123a573d88fb172080d81a",
+      "observed_input_sha256": "544eb926da93f2ebb498a26b2dfdc25c6931df1a586ea9e83c156b44f38f6fb7",
+      "tokens": 88,
+      "value": 0.836828989107736,
+      "elapsed_ms": 46.59362499933195,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        11.581297874450684,
+        9.946476936340332
+      ],
+      "choice_probabilities": [
+        0.836828989107736,
+        0.16317101089226407
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:N",
+      "status": "ok",
+      "request_sha256": "c4e39c1528319c095a354392ab562f78f323f994b8b22b7490bdab52d3f794f3",
+      "observed_input_sha256": "94329e6296b339614cd017000499b1e009deb426b4e33e4982d0aa2705ebe477",
+      "tokens": 89,
+      "value": 0.8339590389144426,
+      "elapsed_ms": 47.76849999961996,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "Qwen/Qwen2.5-0.5B-Instruct",
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "choice_logits": [
+        11.340808868408203,
+        9.726859092712402
+      ],
+      "choice_probabilities": [
+        0.8339590389144426,
+        0.16604096108555752
+      ],
+      "positive_index": 0
+    },
+    {
+      "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:M",
+      "status": "ok",
+      "request_sha256": "2e49abe23356223d5a1ae334b0ef944262294f4164737b5c89d265c583c8e66a",
+      "observed_input_sha256": "406ba19cde04cd8be8fabb4bb9a532cb6ae03d2d209688c8ee38a69a082978c6",
+      "tokens": 46,
+      "value": 0.9755986008414963,
+      "elapsed_ms": 81.35683299951779,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "lytang/MiniCheck-Flan-T5-Large",
+      "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "weight_sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0",
+      "config_sha256": "d8e91aa8739d845d2572fa8db9cb6523d06208c14fedb8f7623f49283a305653",
+      "choice_logits": [
+        0.911552906036377,
+        4.599963665008545
+      ],
+      "choice_probabilities": [
+        0.02440139915850369,
+        0.9755986008414963
+      ],
+      "positive_index": 1
+    },
+    {
+      "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:M",
+      "status": "ok",
+      "request_sha256": "68d105515fcd44836b8f94c4f56ebe1a47401569736790c34f709444acfcae96",
+      "observed_input_sha256": "d9209f4bdf50f47d8aeb15432715f8a4441858a8de25db793bbaf850a6f1a143",
+      "tokens": 46,
+      "value": 0.009198038507593308,
+      "elapsed_ms": 33.1394580007327,
+      "device": "mps",
+      "weight_dtype": "float32",
+      "normalization_dtype": "CPU float64",
+      "attention": "eager; all-one singleton mask; no cache",
+      "model_repository": "lytang/MiniCheck-Flan-T5-Large",
+      "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "weight_sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0",
+      "config_sha256": "d8e91aa8739d845d2572fa8db9cb6523d06208c14fedb8f7623f49283a305653",
+      "choice_logits": [
+        2.679939031600952,
+        -1.9995853900909424
+      ],
+      "choice_probabilities": [
+        0.9908019614924066,
+        0.009198038507593308
+      ],
+      "positive_index": 1
+    }
+  ],
+  "independent": [
+    {
+      "model": "qwen",
+      "forward_calls": 8,
+      "rows": [
+        {
+          "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:C",
+          "status": "ok",
+          "value": 0.684064531164536,
+          "request_sha256": "fcd1544fbdf96609815f6c1ee98cf16dc3fe984ef52a1e961bbb309b43c475cf",
+          "observed_input_sha256": "056a6d596c052815ab5391754fb6d6937d7c0d8dd4c229a1644c1e38de3a1dd7",
+          "elapsed_ms": 54.66520899972238,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "target_logits": [
+            22.607362747192383,
+            19.77227210998535,
+            26.6771240234375,
+            20.359712600708008,
+            21.107402801513672,
+            22.213455200195312,
+            21.669187545776367
+          ],
+          "log_normalizers": [
+            22.86707384840268,
+            19.800926582157825,
+            26.67726750772289,
+            20.382938270283855,
+            22.240922809744852,
+            22.25418751574996,
+            22.841121648759714
+          ],
+          "target_log_probs": [
+            -0.2597111012102964,
+            -0.028654472172473078,
+            -0.0001434842853882401,
+            -0.023225669575847263,
+            -1.13352000823118,
+            -0.04073231555464574,
+            -1.1719341029833465
+          ],
+          "target_count": 7,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 3.552713678800501e-15,
+            "probability_difference": 3.4416913763379853e-15,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:S",
+          "status": "ok",
+          "value": 0.9299332694745777,
+          "request_sha256": "29cd879d37532dfa4b94547f6bf3b9cc874e574e02770e3e6c1c9f0607cd1cb6",
+          "observed_input_sha256": "3ac7e0b722078a7ebb4526dbd4ff668f51aa15cb329e3bb1597d7d719f303eb8",
+          "elapsed_ms": 47.95079199993779,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            11.877182006835938,
+            9.29151725769043
+          ],
+          "choice_probabilities": [
+            0.9299332694745777,
+            0.07006673052542232
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 1.3877787807814457e-17,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:E",
+          "status": "ok",
+          "value": 0.9108471098000344,
+          "request_sha256": "de1f647c8430aac689884b8c1cdec610d5051405dc52e5915d8e95c1ef54a19d",
+          "observed_input_sha256": "8ea3dc769d9d795c3982c1119169545d551fd13521a8d89da7d59934d770b7a9",
+          "elapsed_ms": 47.68412499925034,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            12.006416320800781,
+            9.682394027709961
+          ],
+          "choice_probabilities": [
+            0.9108471098000344,
+            0.08915289019996576
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:N",
+          "status": "ok",
+          "value": 0.878436301283821,
+          "request_sha256": "d4f0ce72d388ba0b71308a040a0a5bad33b5eaeb89b182501eb1a61bae1b860c",
+          "observed_input_sha256": "c0fdca90f8191b3e857f95ccab57dd8af405c6696bd7bf9f3f7fa260f91c078a",
+          "elapsed_ms": 48.56758300047659,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            11.564325332641602,
+            9.586620330810547
+          ],
+          "choice_probabilities": [
+            0.878436301283821,
+            0.1215636987161791
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:C",
+          "status": "ok",
+          "value": 0.15244915094669065,
+          "request_sha256": "8a5dbd53220ef64ee6139359d84b5a15972e16e6d553f96172b811899df0d194",
+          "observed_input_sha256": "749daf99df6fcad430e0ce4432fa2e91248512020268d7cd2a4a1cbbc3e5f9ca",
+          "elapsed_ms": 36.22350000023289,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "target_logits": [
+            22.607362747192383,
+            19.77227210998535,
+            26.6771240234375,
+            20.359712600708008,
+            21.107402801513672,
+            12.390730857849121,
+            18.31925392150879
+          ],
+          "log_normalizers": [
+            22.86707384840268,
+            19.800926582157825,
+            26.67726750772289,
+            20.382938270283855,
+            22.240922809744852,
+            22.25418751574996,
+            20.177011752797437
+          ],
+          "target_log_probs": [
+            -0.2597111012102964,
+            -0.028654472172473078,
+            -0.0001434842853882401,
+            -0.023225669575847263,
+            -1.13352000823118,
+            -9.863456657900837,
+            -1.857757831288648
+          ],
+          "target_count": 7,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 3.552713678800501e-15,
+            "probability_difference": 3.4416913763379853e-15,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:S",
+          "status": "ok",
+          "value": 0.9047538882703685,
+          "request_sha256": "4a0996f723f5c677cbf66ecd5ef770fc87a6ee57104c0f268e855f346056ebd5",
+          "observed_input_sha256": "3dde20cfb43e367dc03b01589abceb5801c512389c89cff5bbd972cb754995a1",
+          "elapsed_ms": 45.74237499946321,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            11.611090660095215,
+            9.359891891479492
+          ],
+          "choice_probabilities": [
+            0.9047538882703685,
+            0.0952461117296315
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:E",
+          "status": "ok",
+          "value": 0.836828989107736,
+          "request_sha256": "160617288bd91b6cc233d3ea50bfa9c66c93501fca123a573d88fb172080d81a",
+          "observed_input_sha256": "544eb926da93f2ebb498a26b2dfdc25c6931df1a586ea9e83c156b44f38f6fb7",
+          "elapsed_ms": 45.69145799996477,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            11.581297874450684,
+            9.946476936340332
+          ],
+          "choice_probabilities": [
+            0.836828989107736,
+            0.16317101089226407
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:N",
+          "status": "ok",
+          "value": 0.8339590389144426,
+          "request_sha256": "c4e39c1528319c095a354392ab562f78f323f994b8b22b7490bdab52d3f794f3",
+          "observed_input_sha256": "94329e6296b339614cd017000499b1e009deb426b4e33e4982d0aa2705ebe477",
+          "elapsed_ms": 46.01412500051083,
+          "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+          "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "choice_logits": [
+            11.340808868408203,
+            9.726859092712402
+          ],
+          "choice_probabilities": [
+            0.8339590389144426,
+            0.16604096108555752
+          ],
+          "positive_index": 0,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "model": "minicheck",
+      "forward_calls": 2,
+      "rows": [
+        {
+          "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100:original:M",
+          "status": "ok",
+          "value": 0.9755986008414963,
+          "request_sha256": "2e49abe23356223d5a1ae334b0ef944262294f4164737b5c89d265c583c8e66a",
+          "observed_input_sha256": "406ba19cde04cd8be8fabb4bb9a532cb6ae03d2d209688c8ee38a69a082978c6",
+          "elapsed_ms": 88.02416700018512,
+          "config_sha256": "d8e91aa8739d845d2572fa8db9cb6523d06208c14fedb8f7623f49283a305653",
+          "weight_sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0",
+          "choice_logits": [
+            0.911552906036377,
+            4.599963665008545
+          ],
+          "choice_probabilities": [
+            0.02440139915850369,
+            0.9755986008414963
+          ],
+          "positive_index": 1,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 0.0,
+            "same_six_decimal_measurement": true
+          }
+        },
+        {
+          "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2:original:M",
+          "status": "ok",
+          "value": 0.009198038507593306,
+          "request_sha256": "68d105515fcd44836b8f94c4f56ebe1a47401569736790c34f709444acfcae96",
+          "observed_input_sha256": "d9209f4bdf50f47d8aeb15432715f8a4441858a8de25db793bbaf850a6f1a143",
+          "elapsed_ms": 32.04245799952332,
+          "config_sha256": "d8e91aa8739d845d2572fa8db9cb6523d06208c14fedb8f7623f49283a305653",
+          "weight_sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0",
+          "choice_logits": [
+            2.679939031600952,
+            -1.9995853900909424
+          ],
+          "choice_probabilities": [
+            0.9908019614924066,
+            0.009198038507593306
+          ],
+          "positive_index": 1,
+          "comparison": {
+            "passed": true,
+            "exact_identity": true,
+            "max_logit_or_log_probability_difference": 0.0,
+            "probability_difference": 1.734723475976807e-18,
+            "same_six_decimal_measurement": true
+          }
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "reason": "Final fixed prefreeze adapter proof after unused-import cleanup; no native scoring semantics changed and no benchmark scoring",
+  "production_forward_calls": {
+    "qwen": 8,
+    "minicheck": 2
+  },
+  "code_sha256": {
+    "src/native.py": "9f91218d48dfc266a08237231165ad174791e35c32bbf43006601191dff94085",
+    "src/native_recheck.py": "aba8a8d1f9b66b3150fd7f4e6c5890b823ee316e64a525e57ebf9d6ce8e12f33",
+    "src/prompts.py": "cbf4036a8eecb0d75931e9824e22b393220e00b59352b53d13bab7ff2be0ac34",
+    "src/artifacts.py": "8c962bbf603cb842766b604f155c5b1800d189daae79d13507f4fc97143cc4cb",
+    "src/common.py": "48eed667d618a4ed683696089f28ad651eec685e9484cb8bb70e3f60e640a013",
+    "scripts/authored_fixtures.py": "360d5030aec90101443f9846beb6da7b396567130dd36623c071ac6aeb80da44"
+  }
+}

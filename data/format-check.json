@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "source_rows": 10000,
+  "eligible_groups": 1027,
+  "selected_groups": 240,
+  "candidates": 480,
+  "requests": 4800,
+  "source_forward_calls": 0,
+  "scope": "Independent full source eligibility, ranked selection, split, publisher labels, all prompt/token requests and public/private manifest reconstruction; zero model forwards"
+}

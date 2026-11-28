@@ -1,0 +1,73 @@
+{
+  "scope": "All retained authored pre-score adapter attempts; zero HaluEval model-forward calls",
+  "attempts": [
+    {
+      "attempt_id": "20261128T144955260521Z",
+      "private_record_sha256": "640eb0cd937a7c7a8782120c1b101c36cefb485dc885e944906966bf012e838e",
+      "passed": true,
+      "reason": "Initial approved authored adapter preflight",
+      "production_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "independent_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "code_sha256": {
+        "src/native.py": "9f91218d48dfc266a08237231165ad174791e35c32bbf43006601191dff94085",
+        "src/native_recheck.py": "334571d65e447d217847389e92fab690f4c3e49ccda1b93c8b9ec3a28bc822e1",
+        "src/prompts.py": "cbf4036a8eecb0d75931e9824e22b393220e00b59352b53d13bab7ff2be0ac34",
+        "src/artifacts.py": "8c962bbf603cb842766b604f155c5b1800d189daae79d13507f4fc97143cc4cb"
+      }
+    },
+    {
+      "attempt_id": "20261128T152055958662Z",
+      "private_record_sha256": "03a7bbc09a436d8c4ce28a293bb6c27926d1bc163f696d8ae82c1d1dfbad1bce",
+      "passed": true,
+      "reason": "Fresh fixed adapter proof after incremental failure receipts and model cleanup; no benchmark scoring",
+      "production_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "independent_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "code_sha256": {
+        "src/native.py": "9f91218d48dfc266a08237231165ad174791e35c32bbf43006601191dff94085",
+        "src/native_recheck.py": "aba8a8d1f9b66b3150fd7f4e6c5890b823ee316e64a525e57ebf9d6ce8e12f33",
+        "src/prompts.py": "cbf4036a8eecb0d75931e9824e22b393220e00b59352b53d13bab7ff2be0ac34",
+        "src/artifacts.py": "8c962bbf603cb842766b604f155c5b1800d189daae79d13507f4fc97143cc4cb",
+        "src/common.py": "48eed667d618a4ed683696089f28ad651eec685e9484cb8bb70e3f60e640a013",
+        "scripts/authored_fixtures.py": "6db57308f6c882d56c19513da68f7dfb3a1f180163292fbcf110ae5d88cddc47"
+      }
+    },
+    {
+      "attempt_id": "20261128T152243789867Z",
+      "private_record_sha256": "e11ce9187cc9c78d94c4f5255c4f84559d02bf19df1c6cd2e660903fc6265642",
+      "passed": true,
+      "reason": "Final fixed prefreeze adapter proof after unused-import cleanup; no native scoring semantics changed and no benchmark scoring",
+      "production_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "independent_forward_calls": {
+        "qwen": 8,
+        "minicheck": 2
+      },
+      "code_sha256": {
+        "src/native.py": "9f91218d48dfc266a08237231165ad174791e35c32bbf43006601191dff94085",
+        "src/native_recheck.py": "aba8a8d1f9b66b3150fd7f4e6c5890b823ee316e64a525e57ebf9d6ce8e12f33",
+        "src/prompts.py": "cbf4036a8eecb0d75931e9824e22b393220e00b59352b53d13bab7ff2be0ac34",
+        "src/artifacts.py": "8c962bbf603cb842766b604f155c5b1800d189daae79d13507f4fc97143cc4cb",
+        "src/common.py": "48eed667d618a4ed683696089f28ad651eec685e9484cb8bb70e3f60e640a013",
+        "scripts/authored_fixtures.py": "360d5030aec90101443f9846beb6da7b396567130dd36623c071ac6aeb80da44"
+      }
+    }
+  ],
+  "forward_calls": {
+    "qwen": 48,
+    "minicheck": 12
+  }
+}

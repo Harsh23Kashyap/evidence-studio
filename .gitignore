@@ -1,0 +1,14 @@
+papers/
+sources/local/
+data/private/
+results/private/
+analysis/local/
+checkpoints/
+.venv/
+.claude/
+website/qa/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/
+.pytest_cache/

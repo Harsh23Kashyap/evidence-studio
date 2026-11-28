@@ -1,0 +1,20 @@
+[
+  {
+    "id": "89d2b8b3b045357eef31746fbb394760b38446f1007a9dd63fb6495119a52100",
+    "group_id": "0a7117e9e790be956b1708dd2c968a6b5fab26e7fda65852a673ae45c841d36c",
+    "split": "authored",
+    "question": "Which metal is used in the Vela relay?",
+    "document": "The Vela relay uses copper. The Luma gauge uses glass.",
+    "answer": "The Vela relay uses copper.",
+    "gold": 1
+  },
+  {
+    "id": "df1bde57b4cc6a2375045fec5d01ef4c84cf5069a34bf75d91d670d0a14cafa2",
+    "group_id": "0a7117e9e790be956b1708dd2c968a6b5fab26e7fda65852a673ae45c841d36c",
+    "split": "authored",
+    "question": "Which metal is used in the Vela relay?",
+    "document": "The Vela relay uses copper. The Luma gauge uses glass.",
+    "answer": "The Vela relay uses silver.",
+    "gold": 0
+  }
+]
