@@ -1,0 +1,18 @@
+{
+  "result": "pass",
+  "rows": 960,
+  "methods": 13,
+  "dev_pairs": 80,
+  "test_pairs": 160,
+  "bootstrap_draws": 2000,
+  "source_receipts": 4800,
+  "independent_native_rechecks": 40,
+  "prescore_authored_calls": {
+    "qwen": 48,
+    "minicheck": 12
+  },
+  "raw_native_receipts": 4800,
+  "model_artifacts": 14,
+  "local_native_rechecks": 40,
+  "scope": "Local source/selection/token reconstruction, all saved native receipts, fixed independent native recheck receipts, fits and outcomes; no additional model forwards"
+}
