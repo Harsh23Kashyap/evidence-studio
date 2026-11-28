@@ -94,13 +94,13 @@ async function loadSummary() {
   }
 }
 async function loadCases() {
+  if (!summary) return null;
   if (pairs) return pairs;
   if (casePromise) return casePromise;
   $("case-loading").hidden = false;
   $("cases-error").hidden = true;
   casePromise = (async () => {
     try {
-      if (!summary) throw Error("Summary not loaded");
       const data = await getData("cases");
       if (
         data.measurement_sha256 !== summary.measurement_sha256 ||

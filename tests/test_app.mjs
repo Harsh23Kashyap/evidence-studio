@@ -131,3 +131,46 @@ test("initial HTML has the five actual first-pair traces before any async script
     /Loading case identity|Loading the validated finding/,
   );
 });
+
+test("a case request before summary load cannot poison the later retry promise", async () => {
+  const { createContext, runInContext } = await import("node:vm");
+  const code = await readFile(
+    new URL("../website/app.mjs", import.meta.url),
+    "utf8",
+  );
+  const start = code.indexOf("async function loadCases() {");
+  const end = code.indexOf("\nfunction currentPair()", start);
+  assert.ok(start >= 0 && end > start);
+  const elements = new Map(
+    ["case-loading", "cases-error", "case-layout"].map((id) => [
+      id,
+      { hidden: true },
+    ]),
+  );
+  let rendered = 0;
+  const context = createContext({
+    summary: null,
+    pairs: null,
+    casePromise: null,
+    $: (id) => elements.get(id),
+    getData: async () => ({ measurement_sha256, pairs }),
+    renderCases: () => {
+      rendered++;
+    },
+    renderRisk: () => {},
+  });
+  runInContext(
+    code.slice(start, end) + "\nglobalThis.loadCases = loadCases;",
+    context,
+  );
+  assert.equal(await context.loadCases(), null);
+  assert.equal(
+    context.casePromise,
+    null,
+    "early unavailable summary must not leave a resolved promise cached",
+  );
+  context.summary = summary;
+  assert.equal((await context.loadCases()).length, 160);
+  assert.equal(rendered, 1);
+  assert.equal(elements.get("case-layout").hidden, false);
+});
