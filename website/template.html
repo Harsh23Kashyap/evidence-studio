@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evidence Studio — How much does the source matter?</title>
+    <meta
+      name="description"
+      content="A real saved-answer study inspired by R-Tuning: 160 held-out pairs, 12 controls, a negative primary finding, and an interactive evidence workbench."
+    />
+    <meta name="theme-color" content="#F6F6F7" />
+    <link rel="icon" href="favicon.svg" />
+    <link
+      rel="preload"
+      href="fonts/instrument-sans/instrument-sans-normal-400-700-75-100-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      @@STYLES@@;
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to the evidence workbench</a>
+    <main id="ui-content">
+      <header class="mast wrap">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M4 7h9v18H4M19 7h9v18h-9M13 16h6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="16" cy="16" r="2" fill="currentColor" /></svg
+          >Evidence Studio</a
+        >
+        <nav aria-label="Page">
+          <a href="#workbench">Experiment</a><a href="#results">Results</a
+          ><a href="#application">Application</a><a href="#method">Method</a>
+        </nav>
+      </header>
+      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">A source-ablation workbench</p>
+          <h1 id="hero-title">How much does <br />the source matter?</h1>
+          <p class="hero-intro">
+            Keep the answer fixed. Remove its source. See which confidence
+            signals change, and whether those changes help.
+          </p>
+          <a class="button primary" href="#workbench">Compare the two views</a>
+          <p class="hero-finding" id="headline-finding">
+            Loading the validated finding…
+          </p>
+          <div class="hero-scope">
+            <span>160 held-out pairs</span><span>12 controls</span
+            ><span>No live model call</span>
+          </div>
+        </div>
+        <figure class="trace" aria-labelledby="trace-title">
+          <figcaption id="trace-title">
+            One fixed candidate, five measurements
+          </figcaption>
+          <div id="hero-flow" class="trace-origin">
+            <div class="source-object">
+              <svg viewBox="0 0 100 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="paper-tone" x2="0" y2="1">
+                    <stop stop-color="#FFFFFF" />
+                    <stop offset="1" stop-color="#ECEDEF" />
+                  </linearGradient>
+                </defs>
+                <g class="source-page">
+                  <path
+                    d="M18 7h47l17 17v49H18z"
+                    fill="url(#paper-tone)"
+                    stroke="#754B56"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M65 7v17h17M29 34h40M29 44h40M29 54h30"
+                    fill="none"
+                    stroke="#754B56"
+                    stroke-width="2"
+                  />
+                </g>
+                <g class="source-closed">
+                  <path
+                    d="M18 7h64v66H18zM18 7l64 66M82 7L18 73"
+                    fill="none"
+                    stroke="#3F6865"
+                    stroke-width="2"
+                  />
+                </g></svg
+              ><span id="source-state">Source present</span>
+            </div>
+            <svg class="origin-bridge" viewBox="0 0 110 36" aria-hidden="true">
+              <path
+                d="M2 18h94m-8-8 10 8-10 8"
+                fill="none"
+                stroke="#754B56"
+                stroke-width="2"
+              />
+              <circle cx="30" cy="18" r="4" fill="#754B56" />
+            </svg>
+            <div class="fixed-answer">
+              <span>Same saved answer</span
+              ><strong id="hero-candidate">Candidate A</strong
+              ><span id="hero-case-id" class="hash"
+                >Loading case identity…</span
+              >
+            </div>
+          </div>
+          <svg class="fan" viewBox="0 0 600 70" aria-hidden="true">
+            <g fill="none" stroke="#D5D7DB" stroke-width="1.5">
+              <path d="M300 0v16Q300 30 35 40v25" />
+              <path d="M300 0v16Q300 30 170 40v25" />
+              <path d="M300 0v65" />
+              <path d="M300 0v16Q300 30 430 40v25" />
+              <path d="M300 0v16Q300 30 565 40v25" />
+            </g>
+            <g fill="#754B56">
+              <circle cx="35" cy="65" r="3" />
+              <circle cx="170" cy="65" r="3" />
+              <circle cx="300" cy="65" r="3" />
+              <circle cx="430" cy="65" r="3" />
+              <circle cx="565" cy="65" r="3" />
+            </g>
+          </svg>
+          <div class="channel-legend">
+            <span><i class="dot original"></i>Source present</span
+            ><span><i class="dot withheld"></i>Source withheld</span>
+          </div>
+          <ol
+            id="hero-channels"
+            class="channels"
+            aria-label="Native measurement comparison"
+          ></ol>
+          <p class="trace-note">
+            Same candidate, separately acquired measurements. Confidence scores
+            are not assumed calibrated factuality probabilities.
+          </p>
+          <div class="playback" role="group" aria-label="Comparison replay">
+            <button id="play">Play comparison</button
+            ><button id="pause" disabled>Pause</button
+            ><button id="step">Next step</button
+            ><button id="reset-replay">Reset</button>
+          </div>
+          <p id="replay-status" class="caption" aria-live="polite">
+            A finite replay of saved measurements
+          </p>
+        </figure>
+      </section>
+      <div id="summary-error" class="error wrap" hidden role="alert">
+        <p>The saved measurements did not load. Retry the download.</p>
+        <button id="retry-summary">Retry download</button>
+      </div>
+      <section class="result-band" id="results" aria-labelledby="results-title">
+        <div class="wrap">
+          <div class="section-title">
+            <div>
+              <p class="kicker">The frozen primary test</p>
+              <h2 id="results-title">An observed tie at the top</h2>
+            </div>
+            <p>
+              All twelve controls remain in the comparison. The strongest
+              control is selected again inside every bootstrap draw.
+            </p>
+          </div>
+          <div class="primary-result" id="primary-result"></div>
+          <div class="result-layout">
+            <figure>
+              <figcaption>Publisher-right candidate ranks higher</figcaption>
+              <p class="caption">
+                160 held-out questions; ties count as half a win
+              </p>
+              <div id="ranking-bars" class="ranking-bars"></div>
+              <details>
+                <summary>Read the comparison table</summary>
+                <div
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label="All-method results table"
+                  id="ranking-table"
+                ></div>
+              </details>
+            </figure>
+            <div class="result-context">
+              <h3>The extra evidence query did not add pair-ranking value</h3>
+              <p>
+                The fitted evidence, internal and neutral calibrators all rank
+                157 of 160 pairs correctly. Their pair outcomes match on this
+                sample, producing a conditional bootstrap interval of zero.
+              </p>
+              <p>
+                Raw evidence certainty ranks 103 of 160 correctly. Source word
+                overlap alone scores 92.2% after half-credit for ties. Style
+                cues are strong in this filtered benchmark.
+              </p>
+              <details>
+                <summary>What 98.1% means here</summary>
+                <p>
+                  It is a paired ranking result on two supplied answers per
+                  question. The model did not generate these answers. This is
+                  not a 98.1% real-world QA accuracy claim, a full R-Tuning
+                  reproduction or evidence of future equivalence between the
+                  calibrators.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap workbench"
+        id="workbench"
+        tabindex="-1"
+        aria-labelledby="workbench-title"
+      >
+        <div class="section-title">
+          <div>
+            <p class="kicker">The experiment</p>
+            <h2 id="workbench-title">Change the view, keep the answer</h2>
+          </div>
+          <p>
+            All 160 test pairs are available. Raw benchmark text stays out of
+            this public page; inspect numerical traces and publisher labels
+            instead.
+          </p>
+        </div>
+        <div class="control-grid">
+          <fieldset>
+            <legend>Evidence view</legend>
+            <div class="segmented">
+              <label
+                ><input
+                  type="radio"
+                  name="view"
+                  id="view-original"
+                  value="original"
+                  checked
+                />Source present</label
+              ><label
+                ><input
+                  type="radio"
+                  name="view"
+                  id="view-withheld"
+                  value="withheld"
+                />Source withheld</label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Confidence method</legend>
+            <div class="method-primary">
+              <label
+                ><input
+                  type="radio"
+                  name="method"
+                  id="method-l-ce"
+                  value="l_ce"
+                  checked
+                />Evidence calibrator</label
+              ><label
+                ><input
+                  type="radio"
+                  name="method"
+                  id="method-l-cs"
+                  value="l_cs"
+                />Internal calibrator</label
+              ><label
+                ><input
+                  type="radio"
+                  name="method"
+                  id="method-minicheck"
+                  value="minicheck"
+                />MiniCheck</label
+              >
+            </div>
+            <details class="other-methods">
+              <summary>All other controls</summary>
+              <div id="other-methods"></div>
+            </details>
+          </fieldset>
+        </div>
+        <div id="case-loading" role="status">
+          <p>Loading saved case measurements…</p>
+        </div>
+        <div id="cases-error" class="error" role="alert" hidden>
+          <p>The saved case file did not load.</p>
+          <button id="retry-cases">Retry case download</button>
+        </div>
+        <div class="case-layout" id="case-layout" hidden>
+          <div class="queue" role="group" aria-label="Saved pair selection">
+            <div class="queue-controls">
+              <label for="case-search">Find a pair</label
+              ><input
+                id="case-search"
+                type="search"
+                placeholder="Pair number or hash"
+              /><label for="case-filter">Pair outcome</label
+              ><select id="case-filter">
+                <option value="all">All outcomes</option>
+                <option value="wins">Right candidate wins</option>
+                <option value="misses">Right candidate loses</option>
+                <option value="ties">Tied scores</option>
+              </select>
+            </div>
+            <p id="queue-count" class="caption"></p>
+            <div id="case-list" class="case-list"></div>
+            <div id="case-empty" hidden>
+              <p>No cases match these filters</p>
+              <button id="clear-filters">Clear filters</button>
+            </div>
+            <button id="load-more" hidden>Load more pairs</button>
+          </div>
+          <div class="case-detail">
+            <div class="case-heading">
+              <div>
+                <h3 id="case-title"></h3>
+                <p id="case-hash" class="hash"></p>
+              </div>
+              <div class="navigation">
+                <button id="previous-case">Previous pair</button
+                ><button id="next-case">Next pair</button>
+              </div>
+            </div>
+            <div id="candidate-comparison" class="candidate-comparison"></div>
+            <div class="case-actions">
+              <button id="reveal-labels" aria-pressed="false">
+                Reveal publisher labels</button
+              ><button id="download-setting">Download this setting</button>
+            </div>
+            <p class="caption" id="case-explanation"></p>
+            <details>
+              <summary>Read the five-channel measurements</summary>
+              <div
+                id="case-measurements"
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Native case measurement table"
+              ></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="tinted">
+        <div class="wrap">
+          <div class="section-title">
+            <div>
+              <p class="kicker">An empirical filter</p>
+              <h2>How many answers would you keep?</h2>
+            </div>
+            <p>
+              Replay a score cutoff on these same 320 test candidates. The
+              release cutoff was selected on 80 development pairs; a slider
+              change is an exploratory test-set replay.
+            </p>
+          </div>
+          <div class="risk-layout">
+            <figure>
+              <figcaption id="risk-title">
+                Accepted-candidate error versus coverage
+              </figcaption>
+              <div id="risk-chart"></div>
+              <div class="range-control">
+                <label for="cutoff"
+                  >Score cutoff <output id="cutoff-value"></output></label
+                ><input
+                  id="cutoff"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.000001"
+                  aria-describedby="cutoff-help"
+                />
+                <p id="cutoff-help" class="caption"></p>
+                <button id="restore-cutoff">Restore development cutoff</button
+                ><button id="explore-cutoff">Explore a cutoff</button>
+              </div>
+            </figure>
+            <div class="risk-reading">
+              <p id="cutoff-kind" class="kicker"></p>
+              <div id="risk-reading"></div>
+              <p class="caption">
+                The publisher-right labels remain unchanged when a source is
+                withheld. Zero accepted means error undefined, and can include
+                many false refusals.
+              </p>
+              <details>
+                <summary>Read the plotted curve</summary>
+                <div
+                  id="risk-table"
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Risk and coverage curve table"
+                ></div>
+              </details>
+            </div>
+          </div>
+          <div class="secondary-grid">
+            <figure>
+              <figcaption>What changes when the source is removed?</figcaption>
+              <p class="caption" id="change-caption"></p>
+              <div id="change-chart"></div>
+              <details>
+                <summary>Read the source-change values</summary>
+                <div
+                  id="change-table"
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Score-change table"
+                ></div>
+              </details>
+            </figure>
+            <figure>
+              <figcaption>Score versus publisher-right rate</figcaption>
+              <p class="caption">
+                Descriptive bins on this balanced saved-candidate set
+              </p>
+              <div id="calibration-chart"></div>
+              <details>
+                <summary>Read the calibration bins</summary>
+                <div
+                  id="calibration-table"
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Descriptive calibration bins"
+                ></div>
+              </details>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap application"
+        id="application"
+        aria-labelledby="application-title"
+      >
+        <div class="section-title">
+          <div>
+            <p class="kicker">An authored application exercise</p>
+            <h2 id="application-title">Would you release this answer?</h2>
+          </div>
+          <p>
+            A small evidence-pointer check for a support workflow. This uses
+            explicit browser rules and fictional facts; it makes no model call
+            or deployment-safety claim.
+          </p>
+        </div>
+        <div class="application-layout">
+          <div class="exercise-input">
+            <h3>The source</h3>
+            <blockquote id="exercise-source">
+              The Vela relay uses copper. The Luma gauge uses glass.
+            </blockquote>
+            <p id="exercise-source-state" class="caption">
+              Included in this check
+            </p>
+            <label class="check"
+              ><input id="exercise-evidence" type="checkbox" checked />Include
+              this source</label
+            >
+            <fieldset>
+              <legend>Saved answer</legend>
+              <label class="check"
+                ><input
+                  type="radio"
+                  name="exercise-answer"
+                  id="answer-copper"
+                  value="copper"
+                  checked
+                />The Vela relay uses copper.</label
+              ><label class="check"
+                ><input
+                  type="radio"
+                  name="exercise-answer"
+                  id="answer-silver"
+                  value="silver"
+                />The Vela relay uses silver.</label
+              >
+            </fieldset>
+            <label class="check"
+              ><input id="exercise-pointer" type="checkbox" checked />Attach the
+              source pointer</label
+            >
+          </div>
+          <div class="exercise-output">
+            <svg
+              class="exercise-route"
+              viewBox="0 0 500 110"
+              aria-hidden="true"
+            >
+              <path d="M35 55h130m70 0h140" stroke="#D5D7DB" stroke-width="2" />
+              <rect
+                x="12"
+                y="28"
+                width="48"
+                height="54"
+                rx="5"
+                fill="#FFFFFF"
+                stroke="#754B56"
+                stroke-width="2"
+              />
+              <path
+                d="M24 43h24M24 55h24M24 67h16"
+                stroke="#754B56"
+                stroke-width="2"
+              />
+              <circle
+                cx="200"
+                cy="55"
+                r="31"
+                fill="#FFFFFF"
+                stroke="#754B56"
+                stroke-width="2"
+              />
+              <path
+                id="exercise-mark"
+                d="m185 54 10 11 20-23"
+                fill="none"
+                stroke="#754B56"
+                stroke-width="3"
+              />
+              <rect
+                x="370"
+                y="28"
+                width="105"
+                height="54"
+                rx="5"
+                fill="#ECEDEF"
+                stroke="#7A7F88"
+              />
+              <circle class="route-dot" cx="88" cy="55" r="5" fill="#754B56" />
+            </svg>
+            <p class="kicker">Evidence-pointer decision</p>
+            <h3 id="exercise-decision"></h3>
+            <p id="exercise-reason" aria-live="polite"></p>
+            <div class="exercise-actions">
+              <button id="exercise-release">Release answer</button
+              ><button id="exercise-hold">Hold for evidence</button
+              ><button id="exercise-reset">Reset exercise</button>
+            </div>
+            <p id="exercise-feedback" class="caption" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap method" id="method" aria-labelledby="method-title">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Scope and receipts</p>
+            <h2 id="method-title">What actually ran</h2>
+          </div>
+          <p>
+            An independent inference-time transfer inspired by R-Tuning. Its
+            trained checkpoints and saved predictions were absent from the
+            checked release.
+          </p>
+        </div>
+        <div class="method-grid">
+          <details>
+            <summary>Data and split</summary>
+            <p>
+              HaluEval provides paired right/hallucinated answers. The right
+              side comes from HotpotQA; negatives were generated and filtered
+              with ChatGPT. A pre-score symmetric length filter leaves 1,027
+              eligible groups. Hash order selects 80 development and 160 test
+              groups, keeping paired candidates and views together. These are
+              publisher labels, not fresh human judgments.
+            </p>
+          </details>
+          <details>
+            <summary>Models and measurements</summary>
+            <p>
+              Frozen Qwen2.5-0.5B-Instruct scores complete supplied candidates
+              and three fixed certainty queries. Native MiniCheck-Flan-T5-Large
+              uses one fixed declarative QA wrapper. It is a transfer of its
+              sentence-level input contract, not its original benchmark
+              reproduction. No fine-tuning or paid API was used.
+            </p>
+          </details>
+          <details>
+            <summary>Calibration and primary test</summary>
+            <p>
+              All three ridge-logistic calibrators use the same six-feature
+              form, 80 development pairs and fixed optimizer. The primary
+              compares the evidence calibrator to the maximum of twelve controls
+              across all 160 test pairs. Every bootstrap draw re-selects that
+              maximum. A five-point gain with a positive lower interval endpoint
+              was required; the study missed that target.
+            </p>
+          </details>
+          <details>
+            <summary>Native validation and cost</summary>
+            <p id="native-cost"></p>
+            <p>
+              Full local validation rebuilds source eligibility, selection,
+              prompt/token identities, raw native receipts, fits and outcomes.
+              Public CI can recount numeric evidence and hashes; it cannot
+              repeat private source/token reconstruction or fresh model
+              execution without the excluded artifacts.
+            </p>
+          </details>
+          <details>
+            <summary>Important limits</summary>
+            <p>
+              This filtered set has balanced candidate classes, short answers
+              and strong lexical cues. The model did not generate the answers.
+              Source-withheld labels remain factuality labels, not newly
+              annotated entailment labels. The bootstrap conditions on this
+              development set and test sample. Thresholds do not certify safe
+              deployment or transfer to another prevalence, model or task.
+            </p>
+            <p>
+              The final coordination hash receipt followed launch, although the
+              scientific input/manifest commits and the local absence check
+              preceded it. The unchanged run continued with that timing
+              exception recorded. See the execution record in the repository.
+            </p>
+          </details>
+          <details>
+            <summary>Code and source papers</summary>
+            <ul>
+              <li>
+                <a href="https://aclanthology.org/2024.naacl-long.394/"
+                  >R-Tuning paper</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/shizhediao/R-Tuning"
+                  >R-Tuning release inspected</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/RUCAIBox/HaluEval"
+                  >HaluEval data release</a
+                >
+              </li>
+              <li>
+                <a href="https://huggingface.co/lytang/MiniCheck-Flan-T5-Large"
+                  >MiniCheck checkpoint</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/Harsh23Kashyap/evidence-studio"
+                  >Study code, frozen protocol and results</a
+                >
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+      <footer class="wrap footer">
+        <p>Built by Harsh Kashyap with Codex assistance</p>
+        <a href="https://github.com/Harsh23Kashyap/evidence-studio"
+          >Repository</a
+        ><a href="#top">Back to top</a>
+      </footer>
+      <div
+        id="live-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </main>
+    @@PAGE_TOOLS@@
+    <script src="page-tools.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
