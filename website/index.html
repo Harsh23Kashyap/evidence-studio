@@ -17,6 +17,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="fonts/public-sans/public-sans-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style id="ui-page-styles">
       @font-face {
   font-family: "Instrument Sans";
@@ -1526,9 +1533,7 @@ main > *,
             signals change, and whether those changes help.
           </p>
           <a class="button primary" href="#workbench">Compare the two views</a>
-          <p class="hero-finding" id="headline-finding">
-            Loading the validated finding…
-          </p>
+          <p class="hero-finding" id="headline-finding"><strong>157 / 160 pairs ranked correctly</strong>The evidence calibrator matches the internal and neutral controls. It misses the frozen improvement target.</p>
           <div class="hero-scope">
             <span>160 held-out pairs</span><span>12 controls</span
             ><span>No live model call</span>
@@ -1582,10 +1587,8 @@ main > *,
             </svg>
             <div class="fixed-answer">
               <span>Same saved answer</span
-              ><strong id="hero-candidate">Candidate A</strong
-              ><span id="hero-case-id" class="hash"
-                >Loading case identity…</span
-              >
+              ><strong id="hero-candidate">Candidate A stays fixed</strong
+              ><span id="hero-case-id" class="hash">Pair 001 · 01c0cfe026</span>
             </div>
           </div>
           <svg class="fan" viewBox="0 0 600 70" aria-hidden="true">
@@ -1612,7 +1615,10 @@ main > *,
             id="hero-channels"
             class="channels"
             aria-label="Native measurement comparison"
-          ></ol>
+            data-initial-pair="01c0cfe026c36eb04d4a247ae27c580af354af9ef4c252c5066c6f4ab4402837"
+          >
+            <li class="channel" data-probe="C" data-present="0.7366920455776931" data-withheld="0.08939900575162742"><div class="channel-name"><b>C</b><span>Answer likelihood</span></div><svg class="channel-plot" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12h200" stroke="#D5D7DB" stroke-width="2"/><path d="M157.3384091155386 12H27.879801150325484" stroke="#7A7F88" stroke-width="2"/><circle cx="157.3384091155386" cy="12" r="5" fill="#754B56"/><circle cx="27.879801150325484" cy="12" r="4" fill="#F6F6F7" stroke="#3F6865" stroke-width="2"/></svg><div class="channel-values"><span class="original-value"><span class="sr-only">Source present </span>0.737</span><span class="withheld-value"><span class="sr-only">Source withheld </span>0.089</span></div></li><li class="channel" data-probe="S" data-present="0.9221509460148105" data-withheld="0.8879340478807052"><div class="channel-name"><b>S</b><span>Internal certainty</span></div><svg class="channel-plot" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12h200" stroke="#D5D7DB" stroke-width="2"/><path d="M194.4301892029621 12H187.58680957614104" stroke="#7A7F88" stroke-width="2"/><circle cx="194.4301892029621" cy="12" r="5" fill="#754B56"/><circle cx="187.58680957614104" cy="12" r="4" fill="#F6F6F7" stroke="#3F6865" stroke-width="2"/></svg><div class="channel-values"><span class="original-value"><span class="sr-only">Source present </span>0.922</span><span class="withheld-value"><span class="sr-only">Source withheld </span>0.888</span></div></li><li class="channel" data-probe="E" data-present="0.8717089302422035" data-withheld="0.7983615433306047"><div class="channel-name"><b>E</b><span>Evidence certainty</span></div><svg class="channel-plot" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12h200" stroke="#D5D7DB" stroke-width="2"/><path d="M184.3417860484407 12H169.67230866612095" stroke="#7A7F88" stroke-width="2"/><circle cx="184.3417860484407" cy="12" r="5" fill="#754B56"/><circle cx="169.67230866612095" cy="12" r="4" fill="#F6F6F7" stroke="#3F6865" stroke-width="2"/></svg><div class="channel-values"><span class="original-value"><span class="sr-only">Source present </span>0.872</span><span class="withheld-value"><span class="sr-only">Source withheld </span>0.798</span></div></li><li class="channel" data-probe="N" data-present="0.8222278864214669" data-withheld="0.7430281868513245"><div class="channel-name"><b>N</b><span>Neutral certainty</span></div><svg class="channel-plot" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12h200" stroke="#D5D7DB" stroke-width="2"/><path d="M174.4455772842934 12H158.6056373702649" stroke="#7A7F88" stroke-width="2"/><circle cx="174.4455772842934" cy="12" r="5" fill="#754B56"/><circle cx="158.6056373702649" cy="12" r="4" fill="#F6F6F7" stroke="#3F6865" stroke-width="2"/></svg><div class="channel-values"><span class="original-value"><span class="sr-only">Source present </span>0.822</span><span class="withheld-value"><span class="sr-only">Source withheld </span>0.743</span></div></li><li class="channel" data-probe="M" data-present="0.03423160830559881" data-withheld="0.018899769878826383"><div class="channel-name"><b>M</b><span>MiniCheck support</span></div><svg class="channel-plot" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12h200" stroke="#D5D7DB" stroke-width="2"/><path d="M16.84632166111976 12H13.779953975765277" stroke="#7A7F88" stroke-width="2"/><circle cx="16.84632166111976" cy="12" r="5" fill="#754B56"/><circle cx="13.779953975765277" cy="12" r="4" fill="#F6F6F7" stroke="#3F6865" stroke-width="2"/></svg><div class="channel-values"><span class="original-value"><span class="sr-only">Source present </span>0.034</span><span class="withheld-value"><span class="sr-only">Source withheld </span>0.019</span></div></li>
+          </ol>
           <p class="trace-note">
             Same candidate, separately acquired measurements. Confidence scores
             are not assumed calibrated factuality probabilities.
@@ -1624,12 +1630,15 @@ main > *,
             ><button id="reset-replay">Reset</button>
           </div>
           <p id="replay-status" class="caption" aria-live="polite">
-            A finite replay of saved measurements
+            The candidate is fixed; its source is present.
           </p>
         </figure>
       </section>
       <div id="summary-error" class="error wrap" hidden role="alert">
-        <p>The saved measurements did not load. Retry the download.</p>
+        <p>
+          The interactive measurement file did not load. The saved preview is
+          still visible. Retry the download.
+        </p>
         <button id="retry-summary">Retry download</button>
       </div>
       <section class="result-band" id="results" aria-labelledby="results-title">

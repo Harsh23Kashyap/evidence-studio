@@ -17,6 +17,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="fonts/public-sans/public-sans-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style id="ui-page-styles">
       @@STYLES@@;
     </style>
@@ -50,9 +57,7 @@
             signals change, and whether those changes help.
           </p>
           <a class="button primary" href="#workbench">Compare the two views</a>
-          <p class="hero-finding" id="headline-finding">
-            Loading the validated finding…
-          </p>
+          <p class="hero-finding" id="headline-finding">@@INITIAL_FINDING@@</p>
           <div class="hero-scope">
             <span>160 held-out pairs</span><span>12 controls</span
             ><span>No live model call</span>
@@ -106,10 +111,8 @@
             </svg>
             <div class="fixed-answer">
               <span>Same saved answer</span
-              ><strong id="hero-candidate">Candidate A</strong
-              ><span id="hero-case-id" class="hash"
-                >Loading case identity…</span
-              >
+              ><strong id="hero-candidate">Candidate A stays fixed</strong
+              ><span id="hero-case-id" class="hash">@@INITIAL_CASE_ID@@</span>
             </div>
           </div>
           <svg class="fan" viewBox="0 0 600 70" aria-hidden="true">
@@ -136,7 +139,10 @@
             id="hero-channels"
             class="channels"
             aria-label="Native measurement comparison"
-          ></ol>
+            data-initial-pair="@@INITIAL_PAIR_HASH@@"
+          >
+            @@INITIAL_CHANNELS@@
+          </ol>
           <p class="trace-note">
             Same candidate, separately acquired measurements. Confidence scores
             are not assumed calibrated factuality probabilities.
@@ -148,12 +154,15 @@
             ><button id="reset-replay">Reset</button>
           </div>
           <p id="replay-status" class="caption" aria-live="polite">
-            A finite replay of saved measurements
+            The candidate is fixed; its source is present.
           </p>
         </figure>
       </section>
       <div id="summary-error" class="error wrap" hidden role="alert">
-        <p>The saved measurements did not load. Retry the download.</p>
+        <p>
+          The interactive measurement file did not load. The saved preview is
+          still visible. Retry the download.
+        </p>
         <button id="retry-summary">Retry download</button>
       </div>
       <section class="result-band" id="results" aria-labelledby="results-title">

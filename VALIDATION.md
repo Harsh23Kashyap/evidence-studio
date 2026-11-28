@@ -14,7 +14,7 @@ The strict local and public scalar validators both passed on the unchanged saved
 | Outcomes | 960 candidate/view rows, all 13 methods, every threshold, tied ranking numerator, AUROC/AP, descriptive bin and source-change value recounted |
 | Uncertainty | All 2,000 PCG64 bootstrap index draws and differences regenerated; the maximum of all 12 comparators is re-selected in every draw |
 | Authored tests | 26 pre-score Python tests passed, including numerical, label-noninterference, corrupted arithmetic/provenance/cardinality, bootstrap truncation, constant-feature, stronger-control ceiling and Git-freeze fixtures |
-| Application arithmetic | Five Node tests match every shipped method/view ranking and development-cutoff result to the independently validated Python evidence; exercise truth table and zero-acceptance/tied-score boundaries pass |
+| Application arithmetic | Six Node tests match every shipped method/view ranking and development-cutoff result to the independently validated Python evidence; exercise truth table, initial five-row static preview and zero-acceptance/tied-score boundaries pass |
 
 The independent audit modules import no production scoring, fitting or selection functions. The static input audit uses the separate native-recheck formatter, not the production prompt builder. The raw native checker independently recomputes normalization arithmetic and compares the saved independent model receipts. It is not a new proof of semantic correctness for each publisher label.
 

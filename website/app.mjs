@@ -90,7 +90,7 @@ async function loadSummary() {
   } catch (error) {
     $("summary-error").hidden = false;
     $("headline-finding").textContent =
-      "The validated finding is unavailable until the saved data loads.";
+      "Interactive controls are unavailable until the measurement file loads. The validated static preview remains unchanged.";
   }
 }
 async function loadCases() {

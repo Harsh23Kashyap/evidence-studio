@@ -98,3 +98,36 @@ test("authored exercise releases only the supported answer with source and point
         );
       }
 });
+
+test("initial HTML has the five actual first-pair traces before any async script", async () => {
+  const html = await readFile(
+    new URL("../website/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.ok(html.includes(`data-initial-pair="${summary.hero_pair.id}"`));
+  const rows = [
+    ...html.matchAll(
+      /data-probe="([CSEMN])" data-present="([^"]+)" data-withheld="([^"]+)"/g,
+    ),
+  ];
+  assert.equal(rows.length, 5);
+  for (const [, key, present, withheld] of rows) {
+    assert.equal(
+      Number(present),
+      summary.hero_pair.candidates[0].original.native[key],
+    );
+    assert.equal(
+      Number(withheld),
+      summary.hero_pair.candidates[0].withheld.native[key],
+    );
+  }
+  assert.ok(
+    html.includes(
+      `${summary.metrics.original.l_ce.wins} / ${summary.metrics.original.l_ce.pairs} pairs ranked correctly`,
+    ),
+  );
+  assert.doesNotMatch(
+    html,
+    /Loading case identity|Loading the validated finding/,
+  );
+});
