@@ -1462,3 +1462,15 @@ main > *,
   border-left-style: dashed;
   background: #ecedef;
 }
+
+/* Keep numerical measurements away from the floating utility corner. */
+@media (min-width: 1051px) {
+  :root:not(.large-type) .channel-plot {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  :root:not(.large-type) .channel-values {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
