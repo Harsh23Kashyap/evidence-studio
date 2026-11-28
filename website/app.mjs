@@ -33,6 +33,7 @@ const state = {
   stage: 0,
 };
 let replayTimer = null;
+let fixedReplayPair = null;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 async function getData(name) {
@@ -127,7 +128,7 @@ function currentPair() {
   return pairs?.find((pair) => pair.id === state.pairId) || summary.hero_pair;
 }
 function renderHero() {
-  const pair = currentPair(),
+  const pair = fixedReplayPair || currentPair(),
     candidate = pair.candidates[0];
   document.querySelector(".trace").dataset.view = state.view;
   $("source-state").textContent =
@@ -146,7 +147,9 @@ function renderHero() {
     })
     .join("");
   const messages = [
-    "The candidate is fixed; its source is present.",
+    state.view === "original"
+      ? "The candidate is fixed; its source is present."
+      : "The candidate is fixed; its source is withheld.",
     "Read the complete saved-answer likelihood.",
     "Read the internal-knowledge certainty query.",
     "Read the evidence-conditioned certainty query.",
@@ -232,7 +235,10 @@ function renderCases(focusPair = null) {
   $("case-empty").hidden = items.length > 0;
   $("load-more").hidden = state.limit >= items.length;
   document.querySelector(".case-detail").hidden = items.length === 0;
-  if (!items.length) return;
+  if (!items.length) {
+    renderHero();
+    return;
+  }
   const pair = items[active];
   $("case-title").textContent = `Pair ${String(pair.number).padStart(3, "0")}`;
   $("case-hash").textContent = `Question group ${pair.id.slice(0, 16)}`;
@@ -382,6 +388,7 @@ function renderAll() {
   }
 }
 function setMethod(method) {
+  leaveReplay();
   state.method = method;
   state.revealed = false;
   restoreCutoff();
@@ -396,7 +403,14 @@ function stopReplay() {
   }
   if (summary) renderHero();
 }
+function leaveReplay() {
+  stopReplay();
+  fixedReplayPair = null;
+  state.stage = 0;
+}
 function stepReplay() {
+  if (!summary) return;
+  fixedReplayPair ||= currentPair();
   if (state.stage >= 7) {
     stopReplay();
     return;
@@ -407,16 +421,20 @@ function stepReplay() {
   if (state.stage === 7) stopReplay();
 }
 function playReplay() {
-  if (reduced.matches) return;
+  if (!summary || reduced.matches) return;
   if (state.stage >= 7) {
     state.stage = 0;
+    fixedReplayPair = null;
+  }
+  if (state.stage === 0) {
+    fixedReplayPair = currentPair();
     state.view = "original";
   }
   replayTimer = setInterval(stepReplay, 630);
   renderAll();
 }
 function resetReplay() {
-  stopReplay();
+  leaveReplay();
   state.stage = 0;
   state.view = "original";
   renderAll();
@@ -473,6 +491,7 @@ function renderExercise() {
   $("exercise-feedback").textContent = "";
 }
 function movePair(direction) {
+  leaveReplay();
   const items = filtered(),
     index = items.findIndex((p) => p.id === state.pairId),
     next = items[index + direction];
@@ -506,6 +525,7 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (button.dataset.pair) {
+    leaveReplay();
     state.pairId = button.dataset.pair;
     state.revealed = false;
     renderCases(state.pairId);
@@ -541,6 +561,7 @@ document.addEventListener("click", (event) => {
       renderCases();
       break;
     case "clear-filters":
+      leaveReplay();
       state.query = "";
       state.filter = "all";
       state.limit = 20;
@@ -586,7 +607,7 @@ document.addEventListener("click", (event) => {
 document.addEventListener("change", (event) => {
   const target = event.target;
   if (target.name === "view" && summary) {
-    stopReplay();
+    leaveReplay();
     state.view = target.value;
     state.revealed = false;
     renderAll();
@@ -596,6 +617,7 @@ document.addEventListener("change", (event) => {
     setMethod(target.value);
   }
   if (target.id === "case-filter") {
+    leaveReplay();
     state.filter = target.value;
     state.limit = 20;
     renderCases();
@@ -605,6 +627,7 @@ document.addEventListener("change", (event) => {
 });
 document.addEventListener("input", (event) => {
   if (event.target.id === "case-search") {
+    leaveReplay();
     state.query = event.target.value.trim();
     state.limit = 20;
     renderCases();
