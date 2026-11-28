@@ -16,8 +16,10 @@ The implementing agent inspected the saved opening, workbench, large-text app-fr
 | Figures | Thirteen-method ranking, source-view bridges, source-sensitivity box, risk/coverage and descriptive calibration use actual validated observations; each has a table |
 | Application | A fictional support-workflow check has an actual source, conflicting answer, evidence pointer and explicit release/hold logic |
 | Large text and accessibility | Reported app-frame width/axe results are in QUALITY.md; editor incompletes and unperformed spoken-reader checks stay visible |
-| Motion | Finite Play/Pause/Step/Reset and reduced-motion rules are implemented; complete native playback behavior is pending its separate final check |
+| Motion | Finite Play/Pause/Step/Reset and reduced-motion rules are implemented; manual and automatic replay, Pause/Reset, filtered pair identity and the final caption were verified natively |
 
-No numerical visual score is invented for motion, physical-device behavior or assistive speech. Final remaining UI checks are listed in QUALITY.md.
+No numerical visual score is invented for motion, physical-device behavior or assistive speech. The final native, automated and official-performance evidence is in QUALITY.md; its unperformed manual coverage remains explicit.
 
 Design guidance: [Unslop by Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0, plus the current UI app critique and UI Skills accessibility/motion guidance. The comparison approach also studied [Observable Plot's difference mark](https://observablehq.github.io/plot/marks/difference), [Radix's radio-group interaction](https://www.radix-ui.com/primitives/docs/components/radio-group) and [MDN's finite Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate). No reference layout, screenshot or library runtime was copied into the site.
+
+The performance pass found an actual layout shift while the asynchronous trace populated. Initial HTML now contains the real first-pair measurements, and an independent static-output check matches them to the validated export. The official targeted rerun measured zero CLS on both devices, desktop performance 100 and mobile 98. The higher mobile Speed Index is retained rather than described as an across-the-board improvement.

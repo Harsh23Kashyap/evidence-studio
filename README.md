@@ -1,5 +1,7 @@
 # Evidence Studio
 
+[Open the interactive workbench](https://harsh23kashyap.github.io/evidence-studio/)
+
 A saved-answer confidence study and interactive evidence workbench inspired by [R-Tuning](https://aclanthology.org/2024.naacl-long.394/). The evidence-conditioned calibrator ranked 157 of 160 test pairs correctly, exactly tying the strongest controls. It missed the frozen five-point improvement target.
 
 The extension tests a fixed evidence-conditioned certainty query against internal and neutral wording, supplied-answer likelihood, simple mixtures, lexical/style controls and native MiniCheck. Both source-present and source-withheld measurements were acquired separately. All twelve controls remain in the primary maximum. Qwen2.5-0.5B-Instruct did not generate the candidate answers, and no LLM was fine-tuned.
@@ -32,3 +34,5 @@ Research was implemented with Codex assistance. Own code is MIT; third-party art
 The four standalone SVG/PNG figures in `website/figures/` were rendered from the existing validated observations by `scripts/make_figures.py`, using a separate existing Matplotlib 3.11.2 environment. Plotting did not change the frozen inference environment or refit a model.
 
 Standalone figures: [paired rankings](website/figures/paired-ranking.svg), [source sensitivity](website/figures/source-sensitivity.svg), [risk/coverage](website/figures/risk-coverage.svg), and [descriptive calibration](website/figures/descriptive-calibration.svg). PNG versions are beside each SVG.
+
+[Website quality record](QUALITY.md): native interaction and keyboard checks, full-document axe scopes and preserved limitations. Official PageSpeed after the targeted first-render fix measured mobile 98/100/100/100 and desktop 100/100/100/100, with zero CLS on both. These are individual lab observations; the initial report and the mobile Speed Index increase are retained. No spoken screen-reader certification is claimed.
