@@ -29,7 +29,7 @@ python -m http.server 8817 --directory website
 
 The full local checker is `python src/validate_results.py` with all original private artifacts present. It rebuilds the source selection and token requests, checks raw receipt arithmetic, model hashes and the fixed independent native comparisons. It does not make more model forwards. `requirements.lock` records the local environment; a public numeric recount needs NumPy, while the complete authored suite also inspects the named dependency metadata.
 
-Research was implemented with Codex assistance. Own code is MIT; third-party artifacts keep their licenses and exclusions in [THIRD_PARTY.md](THIRD_PARTY.md). No affiliation, professor endorsement, opening or application submission is implied.
+Own code is MIT; third-party artifacts keep their licenses and exclusions in [THIRD_PARTY.md](THIRD_PARTY.md). No affiliation, professor endorsement, opening or application submission is implied.
 
 The four standalone SVG/PNG figures in `website/figures/` were rendered from the existing validated observations by `scripts/make_figures.py`, using a separate existing Matplotlib 3.11.2 environment. Plotting did not change the frozen inference environment or refit a model.
 
