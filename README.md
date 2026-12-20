@@ -19,6 +19,9 @@ The site compares actual saved measurements, exposes the full method ranking and
 
 Use Python 3.11.14 and the pinned requirements for the full local environment. Models, publisher text and full requests are excluded. The native runner requires the original prospective Git history, exact private inputs/artifacts and a committed freeze; it refuses existing outputs. It is not an automatically resumable public benchmark command.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```bash
 python -m unittest discover -s tests -v
 python src/validate_results.py --public
