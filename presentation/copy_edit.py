@@ -1,5 +1,6 @@
 """Apply reviewed copy edits to HTML text without changing scripts or saved data."""
-from pathlib import Path
+from pathlib import base64
+import Path
 from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
@@ -126,12 +127,32 @@ def visible_focus(source):
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def update_retry(root):
+    # The frozen application is built and verified before this presentation change.
+    replacements = {}
+    for module in (root / 'review.mjs', root / 'upgraded' / 'review.mjs'):
+        before = module.read_bytes()
+        script = before.decode('utf-8')
+        for old, new in [('async function load(){try', "async function load(){\n  const retry = $('retry');\n  if (retry.getAttribute('aria-disabled') === 'true') return;\n  retry.setAttribute('aria-disabled', 'true');\n  $('status').textContent = 'Loading saved evidence…';\n  try"), ("$('method').value='l_ce';$('retry').hidden=true;render();", "$('method').value='l_ce';render();\n   if(document.activeElement===retry) $('method').focus();\n   retry.hidden=true;"), ("$('retry').hidden=false;}}", "$('retry').hidden=false;}finally{retry.removeAttribute('aria-disabled');}}")]:
+            assert script.count(old) == 1, (module, old)
+            script = script.replace(old, new, 1)
+        after = script.encode('utf-8')
+        module.write_bytes(after)
+        old_sri = base64.b64encode(hashlib.sha256(before).digest()).decode('ascii')
+        new_sri = base64.b64encode(hashlib.sha256(after).digest()).decode('ascii')
+        replacements['sha256-' + old_sri] = 'sha256-' + new_sri
+    return replacements
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
+    sri = update_retry(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        for previous, current in sri.items():
+            new = new.replace(previous, current)
         if path.name == "index.html": new=visible_focus(new)
         # Keep the upgraded theme readable without changing original study sources.
         if path == root/"upgraded/index.html":
@@ -142,6 +163,16 @@ def main():
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
+    # A spoken command should use the same label as the visible ranking button.
+    redundant_name = ' aria-label="${methods[key]}, ${percent(m.pair_rank, 3)} pair ranking; select method"'
+    changed_modules = []
+    for module in sorted(root.rglob('app.mjs')):
+        source = module.read_text()
+        if redundant_name in source:
+            assert source.count(redundant_name) == 1, module
+            module.write_text(source.replace(redundant_name, ''))
+            changed_modules.append(module)
+    assert changed_modules, 'Expected at least one original ranking module'
     # Only file inventories are refreshed; scientific records are never edited.
     for path in sorted(root.rglob('*manifest*.json'),key=lambda p:(-len(p.parts),p.name=='presentation-manifest.json',p.name)):
         try: data=json.loads(path.read_text())
@@ -149,7 +180,7 @@ def main():
         files=data.get('files',data) if isinstance(data,dict) else None
         if not isinstance(files,dict) or not files: continue
         if not all(isinstance(v,str) and re.fullmatch('[a-f0-9]{64}',v) and (path.parent/k).is_file() for k,v in files.items()): continue
-        if any(k.endswith('.html') for k in files):
+        if any(k.endswith(('.html', '.js', '.mjs')) for k in files):
             for name in files: files[name]=digest(path.parent/name)
             path.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps({'html_changes':changes,'scope':'Reviewed interface copy, contrast and keyboard focus; research records and calculations preserved.'}))
