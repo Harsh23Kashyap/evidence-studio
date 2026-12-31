@@ -1,5 +1,7 @@
 # Evidence Studio
 
+[Interactive review](https://harsh23kashyap.github.io/evidence-studio/upgraded/)
+
 [Open the interactive workbench](https://harsh23kashyap.github.io/evidence-studio/)
 
 A saved-answer confidence study and interactive evidence workbench inspired by [R-Tuning](https://aclanthology.org/2024.naacl-long.394/). The evidence-conditioned calibrator ranked 157 of 160 test pairs correctly, exactly tying the strongest controls. It missed the frozen five-point improvement target.
